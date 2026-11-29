@@ -4,6 +4,8 @@
 
 Every picture below was rendered by the skill itself. The skills run on your own machine: none of them calls an AI model or asks for an API key.
 
+The full Lookbk catalog is also available to agents as a remote MCP server at `https://lookbk.dev/api/mcp` (no sign-in): [![Lookbk MCP connector](https://glama.ai/mcp/connectors/dev.lookbk/lookbk/badges/score.svg)](https://glama.ai/mcp/connectors/dev.lookbk/lookbk)
+
 | | |
 | :-: | :-: |
 | [![Kinetic Title Drop](assets/kinetic-title-drop.gif)](#kinetic-title-drop) | [![Pixel Quest Promo](assets/pixel-quest-promo.gif)](#pixel-quest-promo) |
