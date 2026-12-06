@@ -1,10 +1,65 @@
 # Lookbk free skills
 
-38 free agent skills from [Lookbk](https://lookbk.dev/?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) that make visual work: a kinetic title video, an 8-bit promo, a slide deck, link-preview images, an architecture diagram, two landing pages, 24 Page Kits that build website sections and whole pages (pricing, FAQ, footer, contact, booking, a shop, a journal, a portfolio and more), and seven animated hero sections. Each one is a folder with a `SKILL.md` that Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode and other agents can follow, plus the scripts and templates it runs.
+This is the public repository of [Lookbk](https://lookbk.dev/?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme)'s free agent skills: 38 skills that render finished visuals (videos, slide decks, link-preview images, diagrams, landing pages, website sections and animated hero sections) and work with Claude Code, Codex, Cursor and other agents that read `SKILL.md`.
 
-Every picture below was rendered by the skill itself. The skills run on your own machine: none of them calls an AI model or asks for an API key.
+## Install
 
-The full Lookbk catalog is also available to agents as a remote MCP server at `https://lookbk.dev/api/mcp` (no sign-in): [![Lookbk MCP connector](https://glama.ai/mcp/connectors/dev.lookbk/lookbk/badges/score.svg)](https://glama.ai/mcp/connectors/dev.lookbk/lookbk)
+```bash
+npx skills add lookbkdev/lookbk-skills
+```
+
+It lists the 38 skills and asks which ones and which agents to install them for. In Claude Code you can instead run `/plugin marketplace add lookbkdev/lookbk-skills` and then `/plugin install lookbk@lookbk-skills`. Cursor, Codex, manual copying and the Lookbk installer are covered in [Install: all options](#install-all-options).
+
+## All 38 skills
+
+Each skill is a folder with a `SKILL.md`, the scripts and templates it runs, and made-up examples. The skills run on your own machine: none of them calls an AI model or asks for an API key. Every preview on lookbk.dev was rendered by the skill itself.
+
+| Skill | What it produces | Rendered preview |
+| --- | --- | --- |
+| [Kinetic Title Drop](skills/kinetic-title-drop) | 6-second 1080p kinetic type title video (MP4) | [lookbk.dev/skills/kinetic-title-drop](https://lookbk.dev/skills/kinetic-title-drop?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Pixel Quest Promo](skills/pixel-quest-promo) | 20-second 1080p 8-bit game-style promo video (MP4) plus a cue sheet for chiptune music | [lookbk.dev/skills/pixel-quest-promo](https://lookbk.dev/skills/pixel-quest-promo?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Swiss Grid Deck](skills/swiss-grid-deck) | Slide deck as an HTML presentation, a PDF and an editable PowerPoint file (PPTX) with speaker notes | [lookbk.dev/skills/swiss-grid-deck](https://lookbk.dev/skills/swiss-grid-deck?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Editorial OG Card](skills/editorial-og-card) | 1200×630 link-preview (Open Graph) images as PNG, with the meta tags wired up | [lookbk.dev/skills/editorial-og-card](https://lookbk.dev/skills/editorial-og-card?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Blueprint Architecture Diagram](skills/blueprint-architecture) | System architecture diagram as an HTML page, an SVG and a PNG | [lookbk.dev/skills/blueprint-architecture](https://lookbk.dev/skills/blueprint-architecture?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Mono Editorial Landing](skills/mono-editorial-landing) | Black-and-white editorial landing page as one responsive HTML file with a working waitlist form | [lookbk.dev/skills/mono-editorial-landing](https://lookbk.dev/skills/mono-editorial-landing?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Waitlist Glow](skills/waitlist-glow) | One-screen waitlist or coming-soon page as a single HTML file, with the sign-up tested end to end | [lookbk.dev/skills/waitlist-glow](https://lookbk.dev/skills/waitlist-glow?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Phone Screen Showcase](skills/phone-screen-showcase) | Mobile-app landing hero: a phone that walks through 3 to 5 app screens (HTML page, paste-in embed, 1080p preview video) | [lookbk.dev/skills/phone-screen-showcase](https://lookbk.dev/skills/phone-screen-showcase?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Proof Band](skills/proof-band-kit) | "Trusted by" band with logos and sourced figures (HTML page, paste-in embed, preview video) | [lookbk.dev/skills/proof-band-kit](https://lookbk.dev/skills/proof-band-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Feature Tabs](skills/feature-tabs-kit) | Product features section with tabs and a stage drawn as real interface (HTML page, embed, preview video) | [lookbk.dev/skills/feature-tabs-kit](https://lookbk.dev/skills/feature-tabs-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [How It Works](skills/process-steps-kit) | Process section drawn as a project schedule (HTML page, embed, preview video) | [lookbk.dev/skills/process-steps-kit](https://lookbk.dev/skills/process-steps-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Integrations](skills/integrations-kit) | Integrations section and searchable directory showing what syncs (HTML page, embed, preview video) | [lookbk.dev/skills/integrations-kit](https://lookbk.dev/skills/integrations-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Spec Sheet](skills/spec-sheet-kit) | Hardware spec section drawn as an engineering drawing with a linked spec table (HTML page, embed, preview video) | [lookbk.dev/skills/spec-sheet-kit](https://lookbk.dev/skills/spec-sheet-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Testimonial Wall](skills/testimonial-wall) | Social-proof section: rating, lead quote, review wall, case cards, press strip (HTML page, embed, preview video) | [lookbk.dev/skills/testimonial-wall](https://lookbk.dev/skills/testimonial-wall?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Honest Comparison](skills/compare-table-kit) | "Us vs alternatives" comparison section with a sourced fact in every cell (HTML page, embed, preview video) | [lookbk.dev/skills/compare-table-kit](https://lookbk.dev/skills/compare-table-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Pricing Kit](skills/pricing-kit) | Pricing section with monthly/yearly switch and optional usage calculator (HTML page, embed, preview video) | [lookbk.dev/skills/pricing-kit](https://lookbk.dev/skills/pricing-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Fee Calculator](skills/fee-calculator-kit) | Fee calculator section for transfer, payroll or card-processing pages (HTML page, embed, preview video) | [lookbk.dev/skills/fee-calculator-kit](https://lookbk.dev/skills/fee-calculator-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Services Menu Kit](skills/services-menu-kit) | Agency services section set like a menu, with set-menu totals and a help-me-choose form (HTML page, embed, preview video) | [lookbk.dev/skills/services-menu-kit](https://lookbk.dev/skills/services-menu-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Booking Slots](skills/booking-slots-kit) | Appointment booking section with free times worked out from opening hours and shifts (HTML page, embed, preview video) | [lookbk.dev/skills/booking-slots-kit](https://lookbk.dev/skills/booking-slots-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Story Rail](skills/story-rail-kit) | Horizontal scroll-snap rail of cards for case studies, articles or products (HTML page, embed, preview video) | [lookbk.dev/skills/story-rail-kit](https://lookbk.dev/skills/story-rail-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [FAQ Kit](skills/faq-kit) | FAQ section with a short answer beside every question, search and FAQPage structured data (HTML page, embed, preview video) | [lookbk.dev/skills/faq-kit](https://lookbk.dev/skills/faq-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Newsletter Signup](skills/newsletter-kit) | Newsletter signup page or section that shows the latest issue and posts to your list's form (HTML page, embed, preview video) | [lookbk.dev/skills/newsletter-kit](https://lookbk.dev/skills/newsletter-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Contact Desk](skills/contact-kit) | Contact section whose form reshapes by reason, with reply times from working hours (HTML page, embed, preview video) | [lookbk.dev/skills/contact-kit](https://lookbk.dev/skills/contact-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Closing CTA Kit](skills/closing-cta-kit) | Closing call-to-action band in three layouts: ticket, poster or sentence (HTML page, embed, preview video) | [lookbk.dev/skills/closing-cta-kit](https://lookbk.dev/skills/closing-cta-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Footer Kit](skills/footer-kit) | Landing-page finale and footer in four layouts (HTML page, embed, preview video) | [lookbk.dev/skills/footer-kit](https://lookbk.dev/skills/footer-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [About Page](skills/about-story-kit) | About page with a dated milestone record, people and footnoted numbers (HTML page, preview video) | [lookbk.dev/skills/about-story-kit](https://lookbk.dev/skills/about-story-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Work Index](skills/portfolio-index-kit) | Portfolio index for a designer, studio or photographer, with a case page per project (HTML site, preview video) | [lookbk.dev/skills/portfolio-index-kit](https://lookbk.dev/skills/portfolio-index-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Shop Collection](skills/shop-collection-kit) | Collection page for a small brand with filters, quick view and a bag slip (HTML page, preview video) | [lookbk.dev/skills/shop-collection-kit](https://lookbk.dev/skills/shop-collection-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Journal Index](skills/journal-index-kit) | Journal or blog front page and article pages from Markdown, plus RSS feed and sitemap (HTML site, preview video) | [lookbk.dev/skills/journal-index-kit](https://lookbk.dev/skills/journal-index-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Event Page](skills/event-page-kit) | Event page with a multi-room timetable, speakers, tickets and calendar files (HTML page, .ics files, preview video) | [lookbk.dev/skills/event-page-kit](https://lookbk.dev/skills/event-page-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Trip Itinerary](skills/itinerary-kit) | Guided-trip itinerary page with a route map drawn from coordinates (HTML page, preview video) | [lookbk.dev/skills/itinerary-kit](https://lookbk.dev/skills/itinerary-kit?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Washing Line Hero](skills/washing-line-hero) | Interactive hero: a poster on a cloth pinned to a washing line (HTML page, paste-in embed, 1080p video) | [lookbk.dev/skills/washing-line-hero](https://lookbk.dev/skills/washing-line-hero?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Parallax Depth](skills/parallax-depth-hero) | Multi-layer parallax hero with a mountain or city scene (HTML page, paste-in embed, 1080p video) | [lookbk.dev/skills/parallax-depth-hero](https://lookbk.dev/skills/parallax-depth-hero?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Signal Glitch](skills/signal-glitch-hero) | Hero where your photo and headline lock in through a broken broadcast signal (HTML page, paste-in embed, 1080p video) | [lookbk.dev/skills/signal-glitch-hero](https://lookbk.dev/skills/signal-glitch-hero?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Falling Leaves](skills/falling-leaves-hero) | Hero of leaves falling past your headline, built with three.js (HTML page, paste-in embed, 1080p video) | [lookbk.dev/skills/falling-leaves-hero](https://lookbk.dev/skills/falling-leaves-hero?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Aperture Reveal](skills/aperture-reveal-hero) | Hero seen through a lens iris sitting in the O of your headline (HTML page, paste-in embed, 1080p video) | [lookbk.dev/skills/aperture-reveal-hero](https://lookbk.dev/skills/aperture-reveal-hero?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Laser Etch](skills/laser-etch-hero) | Hero where a laser engraver cuts your headline into wood or metal (HTML page, paste-in embed, 1080p video) | [lookbk.dev/skills/laser-etch-hero](https://lookbk.dev/skills/laser-etch-hero?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+| [Snow Globe](skills/snow-globe-hero) | Hero of a ray-traced glass snow globe with your headline cut into the plinth (HTML page, paste-in embed, 1080p video) | [lookbk.dev/skills/snow-globe-hero](https://lookbk.dev/skills/snow-globe-hero?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) |
+
+[lookbk.dev](https://lookbk.dev/skills?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme) has 200+ more skills, which are paid; these 38 are the free part and are MIT licensed.
+
+## Previews
+
+Every picture below was rendered by the skill itself.
 
 | | |
 | :-: | :-: |
@@ -28,7 +83,7 @@ The full Lookbk catalog is also available to agents as a remote MCP server at `h
 | [![Falling Leaves](assets/falling-leaves-hero.gif)](#falling-leaves) | [![Aperture Reveal](assets/aperture-reveal-hero.gif)](#aperture-reveal) |
 | [![Laser Etch](assets/laser-etch-hero.gif)](#laser-etch) | [![Snow Globe](assets/snow-globe-hero.gif)](#snow-globe) |
 
-## Install
+## Install: all options
 
 ### Any agent: the `skills` CLI
 
@@ -508,7 +563,7 @@ Each skill's own `SKILL.md` lists exactly what it needs and the steps your agent
 
 ## More skills
 
-These 38 are the free part of a catalog of 258 skills at [lookbk.dev](https://lookbk.dev/skills?utm_source=github&utm_medium=repo&utm_campaign=free-skills-more), as of 9 November 2026, with new ones every Tuesday. One more free skill, [Roller Diner Hero](https://lookbk.dev/skills/roller-diner-hero?utm_source=github&utm_medium=repo&utm_campaign=free-skills-more), installs from lookbk.dev with no account, which makes 39 free skills in all. [Lookbk Pro](https://lookbk.dev/pricing?utm_source=github&utm_medium=repo&utm_campaign=free-skills-more) adds the other 219, including:
+These 38 are the free part of a catalog of 200+ skills at [lookbk.dev](https://lookbk.dev/skills?utm_source=github&utm_medium=repo&utm_campaign=free-skills-more), with new ones every Tuesday. One more free skill, [Roller Diner Hero](https://lookbk.dev/skills/roller-diner-hero?utm_source=github&utm_medium=repo&utm_campaign=free-skills-more), installs from lookbk.dev with no account. [Lookbk Pro](https://lookbk.dev/pricing?utm_source=github&utm_medium=repo&utm_campaign=free-skills-more) adds the paid skills, including:
 
 - **Animated website heroes** in WebGL, canvas and scroll, with a paste-in embed and a 1080p video ([Motion Heroes](https://lookbk.dev/skills/series/motion-heroes?utm_source=github&utm_medium=repo&utm_campaign=free-skills-more), 79 more)
 - **Video background heroes**, with the headline behind the subject or over a seamless loop ([Footage Heroes](https://lookbk.dev/skills/series/footage-heroes?utm_source=github&utm_medium=repo&utm_campaign=free-skills-more), [Loop Heroes](https://lookbk.dev/skills/series/loop-heroes?utm_source=github&utm_medium=repo&utm_campaign=free-skills-more))
