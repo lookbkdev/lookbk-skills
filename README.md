@@ -1,5 +1,7 @@
 # Lookbk free skills
 
+[![Lookbk MCP connector](https://glama.ai/mcp/connectors/dev.lookbk/lookbk/badges/score.svg)](https://glama.ai/mcp/connectors/dev.lookbk/lookbk)
+
 This is the public repository of [Lookbk](https://lookbk.dev/?utm_source=github&utm_medium=repo&utm_campaign=free-skills-readme)'s free agent skills: 38 skills that render finished visuals (videos, slide decks, link-preview images, diagrams, landing pages, website sections and animated hero sections) and work with Claude Code, Codex, Cursor and other agents that read `SKILL.md`.
 
 ## Install
