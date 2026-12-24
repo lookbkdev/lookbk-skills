@@ -1,6 +1,6 @@
 ---
 name: parallax-depth-hero
-description: "Build a centred-lockup website hero that works like a multiplane camera - a scene painted in code on 6 plates at real distances from the lens (a mountain range at first light, or a city at night), with the headline as the plate between them: far plates drift against the pointer, near ones move with it, the words never move, and near plates pass in front of the foot of the letters. Scrolling raises the camera over 1.25 screen heights. Air, mist, defocus and light are computed, and no near plate ever covers more than 30% of any letter (measured per letter in the real font). One self-contained HTML page plus a paste-in embed on the Motion Heroes kit v2, checked at four widths, with a baked still when WebGL is off and a 1080p MP4 of the scroll. Use for walking holidays, guesthouses, outdoor brands, rooftop restaurants, hotels and any brand whose pitch is a view."
+description: "Build a centred-lockup website hero that works like a multiplane camera - a scene painted in code on 6 plates at real distances from the lens (a mountain range at first light, or a city at night), with the headline as the plate between them: far plates drift against the pointer, near ones move with it, the words never move, and near plates pass in front of the foot of the letters. Scrolling raises the camera over 1.25 screen heights. Air, mist, defocus and light are computed, and no near plate ever covers more than 30% of any letter (measured per letter in the real font). One self-contained HTML page plus a paste-in embed on the Motion Heroes kit v2, checked at five widths, with a baked still when WebGL is off and a 1080p MP4 of the scroll. Use for walking holidays, guesthouses, outdoor brands, rooftop restaurants, hotels and any brand whose pitch is a view."
 license: MIT
 ---
 
@@ -42,14 +42,15 @@ focus, catches the lamps.
 is found that leaves `cover` (default 30%) of its ink below it. No near plate
 is drawn above that line in that letter's columns, and the trees, chimneys
 and gable are grown to fit under it, so nothing looks sliced.
-`scripts/coverage.mjs` measures the real share over the whole scroll at 4
+`scripts/coverage.mjs` measures the real share over the whole scroll at 5
 widths and fails above a third.
 
 This is the kit's **lockup** composition: an 88 px bar with the brand
 centred, the headline centred and fitted to 85% of the width, and under it
 the lede and one ruled call to action. The scene meets that plate: in the
 range it is the fog, in the city the roof, each in exactly the plate's
-colour. On phones the lines wrap and the scene hangs from the last lines. No
+colour. Under 760 px the lines wrap, the headline is sized so the whole hero
+fits the screen, and the scene hangs from the last lines. No
 chip, no pill button, no second headline colour. Raw WebGL1, no libraries.
 
 ## What you need
@@ -114,8 +115,8 @@ node <skill>/scripts/record.mjs out/index.html --seconds 9 --size 1920x1080 --fp
 frame): the whole scene at frame 0, wide and tall, into `out/assets/`.
 `build.mjs` ships the examples' pictures until you bake your own, so run it
 after every change of colours, scene or seed. `coverage.mjs` steps the
-scroll at 0.5 s intervals with 6 pointer positions at 1440, 1024, 768 and
-390 px and exits 1 if any letter is covered more than a third. The
+scroll at 0.5 s intervals with 6 pointer positions at 1440, 1024, 768, 720
+and 390 px and exits 1 if any letter is covered more than a third. The
 recording rests 0.8 s, raises the camera for 6 s and holds; 9 seconds shows
 all of it.
 
@@ -128,15 +129,15 @@ Upload `index.html` and `assets/`, or paste `embed.html` into your page and copy
 - **The page shows a still picture and the plates never move**: WebGL isn't available (or the visitor asked for reduced motion: then frame 0 is drawn once). The still is the baked scene; rebake it with `still.mjs` if it shows the example's colours.
 - **The build refuses the scene**: a dark theme needs `scene: "city"` and a light theme `scene: "range"`, so the ink reads on the sky.
 - **The near plate hardly crosses the letters**: raise `cover` toward 0.33, or use a display face with longer descenders and stems; the trees and chimneys grow as tall as each letter allows.
-- **The phone still opens with the bar scrolled away**: the headline wraps into too many tall lines; use fewer or longer words so the fitted size drops.
+- **The check says the headline is cut off at the top while the hero is pinned**: the page makes the headline smaller until the hero fits the screen, but never under 7.2% of its height. Use fewer words or a shorter lede.
 - **Frames drop on an older machine**: the scene draws at most 1.5 device pixels per CSS pixel (measured 4.8 ms a frame at 1440×900 and 9.8 ms, p95 10.1 ms, on a 2x screen for the range on an Apple M5); the kit also lowers the pixel ratio on slow machines.
 
 ## Files
 
-- `scripts/build.mjs`, `check.mjs`, `record.mjs`: the kit's entry points (build the page, check it at four widths, record the video and stills).
+- `scripts/build.mjs`, `check.mjs`, `record.mjs`: the kit's entry points (build the page, check it at five widths, record the video and stills).
 - `scripts/still.mjs`: bakes the WebGL-off still picture of your own scene into `out/assets/`.
 - `scripts/coverage.mjs`: measures how much of each letter the near plates cover, over the scroll and the pointer's extremes.
-- `scripts/kit/`: the Motion Heroes kit v2, unchanged (see `KIT.md`).
+- `scripts/kit/`: the Motion Heroes kit v2 (see `KIT.md`).
 - `scripts/effect/effect.mjs`: the settings, checks, still picture and story.
 - `scripts/effect/effect.js`: the plates, the air and the light (one WebGL1 shader, two passes), the per-letter ceiling and the roofs' layout.
 - `scripts/effect/stills/`: the examples' baked still pictures.

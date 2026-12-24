@@ -8,7 +8,8 @@
 // Errors (exit 1): anything wider than the screen, content cut off inside a
 // box, text below WCAG AA contrast, images without alt text, form fields
 // without a label, links or buttons with no name, a missing lang, viewport
-// or single h1, skipped heading levels, text under 12 px.
+// or single h1, skipped heading levels, text under 12 px (14 px for the
+// bar and copy on phones).
 // Warnings: placeholder links (href="#") and tap targets under 24 px
 // (links inside a sentence are exempt).
 //
@@ -119,9 +120,12 @@ function inspect() {
         `contrast ${ratio.toFixed(2)}:1 (needs ${need}:1) on "${text(el)}" (${name(el)})`,
       )
     }
-    if (size < 12 && !seen.has(`small|${text(el)}`)) {
+    // 14 px for the hero's own words (bar and copy) on phones (under
+    // 760 px), 12 px elsewhere and for the effect's pictures of text
+    const min = W < 760 && el.closest('.mh-bar, .mh-copy') ? 14 : 12
+    if (size < min && !seen.has(`small|${text(el)}`)) {
       seen.add(`small|${text(el)}`)
-      errors.push(`text is ${size}px, under 12px: "${text(el)}"`)
+      errors.push(`text is ${size}px, under ${min}px: "${text(el)}"`)
     }
   }
 

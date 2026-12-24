@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Measures how much of each letter the near plates cover, over the whole
-// scroll story and at the pointer's extremes, at 1440, 1024, 768 and 390 px:
+// scroll story and at the pointer's extremes, at 1440, 1024, 768, 720 and 390 px:
 //   node scripts/coverage.mjs out/index.html [--limit 0.3334]
 // Each letter is drawn alone in the page's own font; the front canvas's
 // alpha over its ink is the covered share. Exits 1 if any letter, at any
@@ -18,7 +18,7 @@ if (!file || !existsSync(resolve(file))) {
   console.error('usage: node scripts/coverage.mjs out/index.html [--limit 0.3334]')
   process.exit(1)
 }
-const SIZES = [[1440, 900], [1024, 768], [768, 1024], [390, 844]]
+const SIZES = [[1440, 900], [1024, 768], [768, 1024], [720, 900], [390, 844]]
 const POINTERS = [null, { x: -1, y: -1 }, { x: 1, y: -1 }, { x: -1, y: 1 }, { x: 1, y: 1 }, { x: 0, y: -1 }]
 let worstAll = 0
 for (const [width, height] of SIZES) {

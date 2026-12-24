@@ -137,7 +137,7 @@ npx --yes hyperframes@0.8.192 check --json
 ### 6. Look before you render
 
 ```bash
-npx --yes hyperframes@0.8.192 snapshot --at 2.1,5.6,7.6,9.6,13.9,17.3 -o snapshots
+npx --yes hyperframes@0.8.192 snapshot --describe false --at 2.1,5.6,7.6,9.6,13.9,17.3 -o snapshots
 ```
 
 Open the PNGs in `snapshots/`: the title screen, a stage mid-run, the power-up out of its block, the other two stages and the ending. Check that the logo and headline are big and centred, that the feature lines read in their dialog boxes, and that the power-ups suit their features.

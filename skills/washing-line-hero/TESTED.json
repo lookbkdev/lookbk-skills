@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-30",
+  "date": "2026-11-02",
   "checks": [
     "node scripts/build.mjs examples/paperwind/hero.json out/paperwind",
     "node scripts/check.mjs out/paperwind/index.html",

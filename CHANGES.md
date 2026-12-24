@@ -1,5 +1,11 @@
 # Changes
 
+## 1.3.1 (2026-12-24)
+
+- **`parallax-depth-hero`, `falling-leaves-hero`:** on small tablets (720 px wide) a long headline was taller than the screen and lost a line. It now has to fit the height as well as the width. Pasted embeds pick the phone layout from the screen width, as the CSS does. `check.mjs` covers 720 px and fails if the headline is cut off.
+- **`washing-line-hero`:** small text is at least 14 px on phones, and `check.mjs` tests for it.
+- **`kinetic-title-drop`, `pixel-quest-promo`:** the preview command passes `--describe false`. Without it, `hyperframes snapshot` sends the stills to Gemini when a Gemini key is set in your shell.
+
 ## 1.3.0 (2026-11-09)
 
 - **30 new skills**, made free (MIT) on lookbk.dev and copied from `packages/<slug>/` of the site repository at commit `31d6fc27` (git-tracked files only):

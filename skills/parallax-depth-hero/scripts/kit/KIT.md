@@ -27,7 +27,7 @@ once (`md5` the folder to compare).
 | `scripts/kit/build.mjs` | Validates `hero.json` (lists every problem at once), checks the headline can be set at 7% of the viewport's height, lints the effect's CSS, checks contrast by the headline's type mode, resolves defaults and colours, writes `out/index.html`, `out/embed.html` and `out/assets/` (the logo, and files the effect ships). |
 | `scripts/kit/shell.css` | The five compositions, the bar, the plates, the type scale, the call to action, the phone layouts and the intro. Scoped under `.mh`, themed by `--mh-*` variables. |
 | `scripts/kit/runtime.js` | Inlined into the page. The clock, `seek(t)`, pausing off screen, the DPR cap, reduced motion, the fallback, the layout measurements the effect draws from (`view.stage`, `view.type`, `view.bar`, `view.plates`), headline fitting (type-effect), `ctx.light`, `ctx.front`, `ctx.asset`, pinned-scroll stories, `window.MotionHero` for recording. |
-| `scripts/kit/check.mjs` | Lookbk's page checks plus the hero rules H6 and H9 at 390, 768, 1024 and 1440 px; prints the measured numbers. |
+| `scripts/kit/check.mjs` | Lookbk's page checks plus the hero rules H6 and H9 at 390, 720, 768, 1024 and 1440 px; prints the measured numbers. |
 | `scripts/kit/record.mjs` | Steps the clock frame by frame in headless Chrome and pipes PNG frames to ffmpeg: `preview.mp4` + `poster.png`, or one PNG with `--still T`. Awaits `effect.prepare(t)` when the effect has one (footage). |
 | `scripts/kit/cdp.mjs` | A tiny DevTools-protocol client (no npm packages). Chrome runs with `--allow-file-access-from-files` so a page opened from disk can use its own `assets/`. |
 | `scripts/kit/three.json`, `fonts.json` | three.js r180 and font families pinned with SRI hashes, as in v1. |
@@ -81,7 +81,7 @@ Each archetype owns its bar (height, rule, typeface) and its shell typeface:
 | --- | --- | --- | --- | --- | --- |
 | `type-effect` | Type as the effect, full bleed | Fitted to the width line by line (runtime), line box trimmed to the capitals; on portrait screens the word turns to run up a band a screen tall (`data-rot`, `view.type.rotate`) | 64 px, no rule; brand in the display face's spaced capitals, links in small spaced capitals | Large underlined link in the display face, bottom right of a ruled bottom band (subtitle and lede left) | The whole hero |
 | `editorial` | Asymmetric 12-column grid, hairline column rules (`theme.rules`: `on` by default, `off`, or `fade-with-story` to fade them out over the first quarter of a story) | Columns 1-8 at the foot, `max(7.2vh, min(15vh, 9.4vw))` | 72 px ruled band in the mono face; links as a numbered index | A ruled mono row under the lede, in a ruled column in 10-12 | Columns 4-12, bar to bottom, bleeding off the right edge |
-| `lockup` | Centred lockup, effect behind | Fitted to 85% of the width, at most 20% of the height | 88 px, no rule; brand centred in the display face between two groups of links (display face) | One ruled row (rule above and below, label and arrow) at the right of a full-width colophon band; the lede on the left | The whole hero |
+| `lockup` | Centred lockup, effect behind | Fitted to 85% of the width, at most 20% of the height (under 760 px the lines wrap and the longest word is fitted to the width); then made smaller until the whole headline fits the screen, and in a pinned hero the copy with it | 88 px, no rule; brand centred in the display face between two groups of links (display face) | One ruled row (rule above and below, label and arrow) at the right of a full-width colophon band; the lede on the left | The whole hero |
 | `split` | A solid panel and a full-height stage | In the panel, `max(7.2vh, min(13vh, 6.2vw))` | 72 px ruled band in the body face | A full-width solid block at the foot of the panel | The right 58% (above the panel on phones) |
 | `story` | Scroll-pinned story | Columns 1-8 at the foot | 72 px ruled band in the mono face | Underlined link in a ruled plate | The whole hero; numbered steps light up |
 
@@ -121,13 +121,15 @@ of `(composition, params, theme)`):
 
 ## What check.mjs measures (and fails on)
 
-At 390, 768, 1024 and 1440 px: Lookbk's page checks (overflow, contrast,
+At 390, 720, 768, 1024 and 1440 px: Lookbk's page checks (overflow, contrast,
 names, headings) and
 
 - **H6**: text under 14 px (16 px under 760 px); a headline under 7% of
   the viewport's height; any text whose letters start within 40 px of the
   bar (the capitals' real top, from the font's metrics); small text with no
-  opaque background between it and the effect; a bar that isn't opaque.
+  opaque background between it and the effect; a bar that isn't opaque; a
+  headline that doesn't fit on the screen (in a pinned hero, one whose top
+  is off the screen while the story plays).
 - **H9**: a pill-shaped nav, an eyebrow chip above the headline, a
   headline in two colours, two pill buttons side by side. Any one fails.
 

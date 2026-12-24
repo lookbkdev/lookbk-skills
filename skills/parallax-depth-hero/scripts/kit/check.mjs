@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Motion Heroes kit v2: checks a built hero in headless Chrome at phone,
-// tablet, laptop and desktop widths (390, 768, 1024, 1440) before it's
+// tablet, laptop and desktop widths (390, 720, 768, 1024, 1440) before it's
 // handed off:
 //
 //   node scripts/check.mjs out/index.html
@@ -10,7 +10,9 @@
 // - H6 text: shell text 14px or more on screens 760px and wider, 16px or
 //   more on phones; the headline at least 7% of the viewport's height;
 //   nothing within 40px of the bar (or under it); every piece of small
-//   text on a solid plate (an opaque background between it and the effect).
+//   text on a solid plate (an opaque background between it and the effect);
+//   the whole headline fits on the screen: above the fold, and in a pinned
+//   hero still below the top edge while the scroll story plays.
 // - H9 not the v1 template: no pill-shaped nav, no eyebrow chip above the
 //   headline, no headline in two colours, no pair of pill buttons.
 // It prints the measured numbers for each width.
@@ -27,7 +29,8 @@ import { existsSync, readdirSync, statSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { findChrome, inFrame } from '../chrome.mjs'
 
-const WIDTHS = [390, 768, 1024, 1440]
+// 720: a small tablet, the widest screen that still gets the phone layout
+const WIDTHS = [390, 720, 768, 1024, 1440]
 
 // Runs inside the page and returns what it found.
 function inspect() {
@@ -291,6 +294,16 @@ function inspect() {
       metrics.headline = Math.round(hs)
       metrics.headlinePct = +((hs / H) * 100).toFixed(1)
       if (hs < 0.07 * H) errors.push(`H6: the headline is ${hs.toFixed(0)}px, under 7% of the ${H}px viewport (${Math.ceil(0.07 * H)}px)`)
+      // the whole headline on one screen
+      const words = [...h1.querySelectorAll('.mh-part')]
+      if (words.length && !mh.hasAttribute('data-rot')) {
+        const top = Math.min(...words.map(glyphTop)) + scrollY
+        const foot = h1.getBoundingClientRect().bottom + scrollY
+        // a pinned hero is held by its foot: what is taller than the screen is off the top for the whole story
+        const lost = mh.closest('.mh-pin') ? Math.max(0, mh.offsetHeight - H) : 0
+        if (top - lost < 40) errors.push(`H6: the headline is cut off at the top while the hero is pinned: the hero is ${lost}px taller than the ${H}px screen, so the letters start at ${Math.round(top - lost)}px`)
+        if (foot - lost > H + 1) errors.push(`H6: the headline runs ${Math.round(foot - lost - H)}px past the bottom of the ${H}px screen`)
+      }
     } else errors.push('H6: no headline (h1) in the hero')
     metrics.smallest = smallest === Infinity ? null : smallest
     metrics.clearance = nearest === Infinity ? null : Math.round(nearest)

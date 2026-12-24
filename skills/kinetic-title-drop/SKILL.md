@@ -108,7 +108,7 @@ Don't change the template's structure to silence a finding. Fix the brief instea
 ### 5. Look before you render
 
 ```bash
-npx --yes hyperframes@0.8.192 snapshot --at 0.3,1.6,3.6,5.2 -o snapshots
+npx --yes hyperframes@0.8.192 snapshot --describe false --at 0.3,1.6,3.6,5.2 -o snapshots
 ```
 
 This writes PNG frames to `snapshots/`. Open them and check the opening frame, the second word landing, and the held end frame. Look for words that collide with the chip, a footer that runs into the bar, or an accent that disappears on the background.

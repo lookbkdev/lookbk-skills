@@ -1,6 +1,6 @@
 ---
 name: falling-leaves-hero
-description: "Build a website hero that reads as one frame from a long lens at a quarter speed - sugar maple or ginkgo leaves painted in code falling through real light, with the headline as a sign standing in the focal plane. Leaves bend, twist, glow when backlit and blur by distance from focus; they flutter, spiral and tumble, a few land on the letters' top edges (solved from the glyph outlines), rest and slide off, and the pointer is a gust. Two worlds: golden hour in a maple wood (centred lockup) and a ginkgo avenue at night under one street lamp (editorial grid). One self-contained HTML page plus a paste-in embed on the Motion Heroes kit v2, checked at four widths for text size, contrast and clearance, with a check that no leaf sits over a letter at any still, a baked still picture when WebGL is off, and a seamless 20-second 1080p loop. Use for autumn stays, bookshops, cafes, gardens, wine and anything seasonal."
+description: "Build a website hero that reads as one frame from a long lens at a quarter speed - sugar maple or ginkgo leaves painted in code falling through real light, with the headline as a sign standing in the focal plane. Leaves bend, twist, glow when backlit and blur by distance from focus; they flutter, spiral and tumble, a few land on the letters' top edges (solved from the glyph outlines), rest and slide off, and the pointer is a gust. Two worlds: golden hour in a maple wood (centred lockup) and a ginkgo avenue at night under one street lamp (editorial grid). One self-contained HTML page plus a paste-in embed on the Motion Heroes kit v2, checked at five widths for text size, contrast and clearance, with a check that no leaf sits over a letter at any still, a baked still picture when WebGL is off, and a seamless 20-second 1080p loop. Use for autumn stays, bookshops, cafes, gardens, wine and anything seasonal."
 license: MIT
 ---
 
@@ -141,7 +141,7 @@ Upload `index.html` with its `assets/` folder, or paste `embed.html` into your p
 ## Files
 
 - `scripts/build.mjs`: builds the page and the embed from hero.json (entry point).
-- `scripts/check.mjs`: the page checks and the hero rules H6 and H9 at four widths (entry point).
+- `scripts/check.mjs`: the page checks and the hero rules H6 and H9 at five widths (entry point).
 - `scripts/record.mjs`: the frame-exact recording, stills and poster (entry point).
 - `scripts/kit/`: the Motion Heroes kit v2 (see `KIT.md`).
 - `scripts/effect/effect.mjs`: the settings, checks, contrast pairs and the still picture.
