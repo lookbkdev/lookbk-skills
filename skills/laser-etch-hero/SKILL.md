@@ -1,6 +1,6 @@
 ---
 name: laser-etch-hero
-description: "Build a website hero where a laser engraver cuts the headline into a real plate - a vector contour pass, then a gantry raster line by line or a galvo hatching glyph by glyph - and one low raking lamp shows the cut's depth: char, smoke and a glowing front on maple, sparks and frosted metal on black anodised aluminium, or a pale frost on slate; the pointer moves the lamp. Two art-directed layouts: a maple board on a bench with the copy on a clamp bar (centred lockup), or a full-bleed anodised plate with the headline across the width (type as the effect). One self-contained HTML page plus a paste-in embed on the Motion Heroes kit v2, checked at four widths for text size, contrast and clearance, with a baked still picture if WebGL fails and a frame-exact looping 1080p MP4 that opens on the settled plate. Use for makers, engravers, workshops, tools, instruments, gifts or any product that is made, marked or personalised."
+description: "Build a website hero where a laser engraver cuts the headline into a real plate - a vector contour pass, then a gantry raster line by line or a galvo hatching glyph by glyph - and one low raking lamp shows the cut's depth: char, smoke and a glowing front on maple, sparks and frosted metal on black anodised aluminium, or a pale frost on slate; the pointer moves the lamp. Two art-directed layouts: a maple board on a bench with the copy on a clamp bar (centred lockup), or a full-bleed anodised plate with the headline across the width (type as the effect). One self-contained HTML page plus a paste-in embed on the Motion Heroes kit v2, checked at five widths for text size, contrast and clearance, with a baked still picture if WebGL fails and a frame-exact looping 1080p MP4 that opens on the settled plate. Use for makers, engravers, workshops, tools, instruments, gifts or any product that is made, marked or personalised."
 license: MIT
 ---
 
@@ -128,7 +128,7 @@ Upload `index.html` with its `assets/` folder, or paste `embed.html` into your p
 ## Files
 
 - `scripts/build.mjs`: builds the page and the embed from `hero.json`.
-- `scripts/check.mjs`: the page checks and the hero rules H6 and H9 at four widths.
+- `scripts/check.mjs`: the page checks and the hero rules H6 and H9 at five widths.
 - `scripts/record.mjs`: records the looping MP4, the poster or one still.
 - `scripts/kit/`: the Motion Heroes kit v2 (see `KIT.md`).
 - `scripts/effect/effect.mjs`: the settings, checks, letter grounds and the still.

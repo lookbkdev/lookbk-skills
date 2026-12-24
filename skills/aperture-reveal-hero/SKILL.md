@@ -1,6 +1,6 @@
 ---
 name: aperture-reveal-hero
-description: "Build a website hero that looks through a real lens iris whose aperture lives in the headline - nine curved blades, each turning on its own pin, centred in the counter of an O so that at f/22 the opening fits inside the letter and opened up the scene pours out of it. The scene behind is re-rendered for every f-number (depth of field, bokeh in the iris's own shape, diffraction stars stopped down, exposure), the ring clicks from stop to stop and the pointer turns it. Two scenes: a timber pier with lanterns at night (dark), or a stone cloister at noon. One self-contained HTML page plus a paste-in embed on the Motion Heroes kit v2 lockup or editorial composition, checked at four widths for text size, contrast and clearance, with a baked still picture for WebGL failure and reduced motion, and a 1080p MP4 of one 12 s loop. Use for camera and lens makers, photographers, eyewear, opticians, studios, cafes, hotels or any brand whose promise is seeing clearly or letting the light in."
+description: "Build a website hero that looks through a real lens iris whose aperture lives in the headline - nine curved blades, each turning on its own pin, centred in the counter of an O so that at f/22 the opening fits inside the letter and opened up the scene pours out of it. The scene behind is re-rendered for every f-number (depth of field, bokeh in the iris's own shape, diffraction stars stopped down, exposure), the ring clicks from stop to stop and the pointer turns it. Two scenes: a timber pier with lanterns at night (dark), or a stone cloister at noon. One self-contained HTML page plus a paste-in embed on the Motion Heroes kit v2 lockup or editorial composition, checked at five widths for text size, contrast and clearance, with a baked still picture for WebGL failure and reduced motion, and a 1080p MP4 of one 12 s loop. Use for camera and lens makers, photographers, eyewear, opticians, studios, cafes, hotels or any brand whose promise is seeing clearly or letting the light in."
 license: MIT
 ---
 
@@ -148,7 +148,7 @@ phone, it is 4.7:1 or better.
 ## Files
 
 - `scripts/build.mjs`, `check.mjs`, `record.mjs`: the entry points the buyer runs.
-- `scripts/kit/`: the Motion Heroes kit v2, unchanged (see `KIT.md`).
+- `scripts/kit/`: the Motion Heroes kit v2 (see `KIT.md`).
 - `scripts/effect/effect.mjs`: the settings, the build checks, the guaranteed type grounds and the still picture.
 - `scripts/effect/effect.js`: the iris on its pins, the two scenes, the lights and their bokeh, the loop and the ring under the pointer, the letters and the scale, and the legibility check (WebGL2).
 - `scripts/effect/bake.mjs`: bakes the still pictures from a built page.

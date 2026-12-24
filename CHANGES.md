@@ -1,5 +1,10 @@
 # Changes
 
+## 1.3.2 (2026-12-24)
+
+- **All six Motion Heroes** (`parallax-depth-hero`, `signal-glitch-hero`, `falling-leaves-hero`, `aperture-reveal-hero`, `laser-etch-hero`, `snow-globe-hero`): the headline fit counts letters that hang below the last line (g, y, p), and an embed pasted into a narrow column no longer runs past it. `check.mjs` tests for cut letters and for copy covering the headline.
+- **`signal-glitch-hero`:** the copy panel no longer cuts the "g" in the Late Reel example. New preview GIF.
+
 ## 1.3.1 (2026-12-24)
 
 - **`parallax-depth-hero`, `falling-leaves-hero`:** on small tablets (720 px wide) a long headline was taller than the screen and lost a line. It now has to fit the height as well as the width. Pasted embeds pick the phone layout from the screen width, as the CSS does. `check.mjs` covers 720 px and fails if the headline is cut off.

@@ -237,6 +237,8 @@ function schedule(t, p, v) {
 
 export default {
   schedule,
+  // the key edge drawn round the plates (8px, in the shader): the kit keeps the headline's tails clear of it
+  plateEdge: 8,
 
   async init(c) {
     this.ctx = c

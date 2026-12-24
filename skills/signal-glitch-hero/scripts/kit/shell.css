@@ -166,6 +166,13 @@
   .mh[data-comp=story] .mh-steps,.mh[data-comp=story] .mh-copy{grid-column:7/-1}
   .mh[data-comp=split]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
+/* upright tablets: the story's headline is at least 7.2% of the height, wider than the columns left
+   of the copy there, so it takes the full width and the copy goes under it */
+@media (min-width:760px) and (max-aspect-ratio:9/10){
+  .mh[data-comp=story]{grid-template-rows:var(--mh-bar-h) var(--mh-clear) auto minmax(24px,1fr) auto auto var(--mh-pad)}
+  .mh[data-comp=story] .mh-title{grid-column:1/-1;margin-bottom:28px}
+  .mh[data-comp=story] .mh-copy{grid-column:1/-1;grid-row:6}
+}
 /* phones: one column, the effect in its own band, 16px text or more */
 @media (max-width:759px){
   .mh{--mh-bar-h:60px;font-size:17px}

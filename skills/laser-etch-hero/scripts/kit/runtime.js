@@ -25,6 +25,9 @@ function MotionHeroRun(effect, id) {
   const cfg = JSON.parse(document.getElementById(id + '-config').textContent)
   const recording = /[?&]mh-record\b/.test(location.search)
   const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)')
+  // the shell's phone layout (shell.css): asked of the screen, as the CSS does,
+  // since a pasted section can be narrower than the screen it is on
+  const phoneQuery = matchMedia('(max-width:759px)')
   let reduced = reducedQuery.matches && !recording
   const canvas = root.querySelector('.mh-canvas')
   const front = root.querySelector('.mh-front')
@@ -138,7 +141,54 @@ function MotionHeroRun(effect, id) {
   // under the bar is measured from the tops of the letters. On a portrait
   // screen the word turns to run up the screen (data-rot), which sets it far
   // larger than across a phone's width. lockup: the headline fitted to 85% of
-  // the width, at most 20% of the height.
+  // the width, at most 20% of the height; on phones and small tablets the lines
+  // wrap and the longest word is fitted to the width. Either way settle() then
+  // makes sure the lines, as they wrapped, fit the screen's height too.
+  function settle(size, least) {
+    const copy = root.querySelector('.mh-copy')
+    // how far the last line's letters (g, y, p) hang below the title's tight line box
+    const tail = () => {
+      const cs = getComputedStyle(title)
+      const parts = [...title.querySelectorAll('.mh-part')].map((p) => ({ text: p.textContent, r: p.getBoundingClientRect() }))
+      const foot = Math.max(...parts.map((p) => p.r.bottom))
+      const last = parts.filter((p) => foot - p.r.bottom < p.r.height * 0.3)
+      const { desc, fa, fd } = glyphMetrics(cs, last.map((p) => p.text))
+      const r = last[0].r
+      return Math.max(0, r.top + (r.height * fa) / (fa + fd) + desc * parseFloat(cs.fontSize) - title.getBoundingClientRect().bottom)
+    }
+    let hang = 0
+    const set = (s) => {
+      root.style.setProperty('--mh-fit', s.toFixed(2) + 'px')
+      title.style.marginBottom = ''
+      hang = tail()
+      if (!copy) return
+      // the copy's solid plate (and any edge the effect draws round it) must not cut
+      // those letters: only where it would, the copy moves down, 12px clear of them
+      const gap = copy.offsetTop - title.offsetTop - title.offsetHeight
+      if (hang + (effect.plateEdge || 0) > gap) title.style.marginBottom = (hang + 12 - gap).toFixed(1) + 'px'
+    }
+    // the screen's height in the shell's own unit (svh where there is one), so
+    // the size doesn't change when a phone's address bar slides away
+    title.style.fontSize = 'calc(var(--mh-vh) * 100)'
+    const screen = parseFloat(getComputedStyle(title).fontSize) || innerHeight
+    title.style.fontSize = ''
+    // a pinned hero holds its foot at the foot of the screen, so whatever is
+    // taller than the screen loses its top for the whole story: all of it must
+    // fit (within 2%, a sliver of the bar). Not pinned: the headline must fit.
+    const pinned = story && story.drive === 'scroll'
+    const tall = () => (pinned ? root.offsetHeight > screen * 1.02 : title.offsetTop + title.offsetHeight + hang > screen)
+    set(size)
+    if (!tall()) return
+    let lo = least
+    let hi = size
+    while (hi - lo > 0.25) {
+      const mid = (lo + hi) / 2
+      set(mid)
+      if (tall()) hi = mid
+      else lo = mid
+    }
+    set(lo)
+  }
   function fit() {
     if (comp !== 'type-effect' && comp !== 'lockup') return
     root.style.removeProperty('--mh-fit')
@@ -166,7 +216,7 @@ function MotionHeroRun(effect, id) {
     const copyH = copy ? copy.offsetHeight : 0
     const barH = bar.offsetHeight
     if (comp === 'lockup') {
-      if (W < 760) {
+      if (phoneQuery.matches) {
         // phones: the lines wrap; the longest word is fitted to 92% of the width
         title.style.fontSize = '100px'
         let word = 1
@@ -177,12 +227,12 @@ function MotionHeroRun(effect, id) {
         }
         title.style.fontSize = ''
         const size = Math.max(0.072 * vh, Math.min((100 * W * 0.92) / word, 0.24 * vh))
-        root.style.setProperty('--mh-fit', size.toFixed(2) + 'px')
+        settle(size, 0.072 * vh)
         return
       }
       const room = (H - barH - copyH - 2 * 40 - 36) / (n * 0.86)
       const size = Math.max(0.072 * vh, Math.min((100 * W * 0.8) / widest, 0.25 * vh, room))
-      root.style.setProperty('--mh-fit', size.toFixed(2) + 'px')
+      settle(size, 0.072 * vh)
       return
     }
     const { asc, desc, fa, fd } = glyphMetrics(cs, texts)
@@ -222,7 +272,7 @@ function MotionHeroRun(effect, id) {
     const stage = rel(field.getBoundingClientRect(), o)
     const plates = [...root.querySelectorAll('.mh-plate')].filter((p) => p.offsetWidth).map((p) => rel(p.getBoundingClientRect(), o))
     const dpr = Math.min(window.devicePixelRatio || 1, dprCap)
-    const mobile = W < 760
+    const mobile = phoneQuery.matches
     return { width: W, height: H, dpr, stage, mobile, stacked: mobile, composition: comp, typeMode: cfg.typeMode, bar: rel(bar.getBoundingClientRect(), o), plates, type: measureType(o) }
   }
 

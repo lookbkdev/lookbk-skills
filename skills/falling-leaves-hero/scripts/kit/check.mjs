@@ -12,7 +12,8 @@
 //   nothing within 40px of the bar (or under it); every piece of small
 //   text on a solid plate (an opaque background between it and the effect);
 //   the whole headline fits on the screen: above the fold, and in a pinned
-//   hero still below the top edge while the scroll story plays.
+//   hero still below the top edge while the scroll story plays; no plate
+//   covers its letters, descenders included.
 // - H9 not the v1 template: no pill-shaped nav, no eyebrow chip above the
 //   headline, no headline in two colours, no pair of pill buttons.
 // It prints the measured numbers for each width.
@@ -267,6 +268,20 @@ function inspect() {
       const baseline = first.top + (first.height * fa) / Math.max(1, fa + fd)
       return baseline - asc
     }
+    // the lowest point of the letters: descenders and commas hang below the tight line box
+    const glyphFoot = (el) => {
+      const cs = getComputedStyle(el)
+      const r = document.createRange()
+      r.selectNodeContents(el)
+      const rs = [...r.getClientRects()].filter((x) => x.width > 0 && x.height > 0)
+      if (!rs.length) return el.getBoundingClientRect().bottom
+      meas.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
+      const m = meas.measureText(el.textContent.trim())
+      const fa = m.fontBoundingBoxAscent ?? m.actualBoundingBoxAscent
+      const fd = m.fontBoundingBoxDescent ?? 0
+      const last = rs.reduce((a, b) => (b.bottom > a.bottom ? b : a))
+      return last.top + (last.height * fa) / Math.max(1, fa + fd) + m.actualBoundingBoxDescent
+    }
     let smallest = Infinity
     let nearest = Infinity
     for (const el of mh.querySelectorAll('*')) {
@@ -298,7 +313,27 @@ function inspect() {
       const words = [...h1.querySelectorAll('.mh-part')]
       if (words.length && !mh.hasAttribute('data-rot')) {
         const top = Math.min(...words.map(glyphTop)) + scrollY
-        const foot = h1.getBoundingClientRect().bottom + scrollY
+        const foot = Math.max(h1.getBoundingClientRect().bottom, ...words.map(glyphFoot)) + scrollY
+        // the plates sit above the headline: none may cover its letters
+        // (the split layout's panel is the exception: it is the ground the headline stands on)
+        const covered = (where) => {
+          for (const p of mh.querySelectorAll('.mh-plate:not(.mh-panel)')) {
+            const b = p.getBoundingClientRect()
+            const hit = b.width && words.find((w) => {
+              const r = w.getBoundingClientRect()
+              return Math.min(r.right, b.right) - Math.max(r.left, b.left) > 1 && Math.min(glyphFoot(w), b.bottom) - Math.max(glyphTop(w), b.top) > 1
+            })
+            if (hit) errors.push(`H6: a plate (${name(p)}) covers part of "${text(hit)}" in the headline${where}`)
+          }
+        }
+        covered('')
+        // the story's headline is sized by the height alone on tablets, and an upright one is taller than this
+        // 900px frame: measured again at 3:4
+        if (mh.dataset.comp === 'story' && !phone && W < 1024) {
+          mh.style.setProperty('--mh-vh', `${(W * 4) / 300}px`)
+          covered(` on an upright ${W}x${Math.round((W * 4) / 3)} tablet`)
+          mh.style.removeProperty('--mh-vh')
+        }
         // a pinned hero is held by its foot: what is taller than the screen is off the top for the whole story
         const lost = mh.closest('.mh-pin') ? Math.max(0, mh.offsetHeight - H) : 0
         if (top - lost < 40) errors.push(`H6: the headline is cut off at the top while the hero is pinned: the hero is ${lost}px taller than the ${H}px screen, so the letters start at ${Math.round(top - lost)}px`)

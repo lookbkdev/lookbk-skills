@@ -1,6 +1,6 @@
 ---
 name: snow-globe-hero
-description: "Build a website hero that is one still-life photograph of a glass snow globe on a stone plinth, ray traced in the browser - thick glass with Fresnel and total internal reflection, a water core that magnifies a handmade miniature, a caustic on the ledge - with the headline cut into the plinth as a V-cut inscription filled with paint or gilt and lit by the same light. Every loop the globe is shaken, flakes or glitter swirl, glint and settle, and the room goes still. Two art-directed sets on the editorial composition: a winter café in low sun, and a night observatory in moonlight with gold glitter. One self-contained HTML page plus a paste-in embed on the Motion Heroes kit v2, checked at four widths for text size, contrast and clearance, with a baked still picture if WebGL fails and a frame-exact seamless 14 s 1080p MP4. Use for cafés, bakeries, hotels, observatories, shops, gifts, seasonal launches or any brand that wants one quiet, real object instead of a decorated layout."
+description: "Build a website hero that is one still-life photograph of a glass snow globe on a stone plinth, ray traced in the browser - thick glass with Fresnel and total internal reflection, a water core that magnifies a handmade miniature, a caustic on the ledge - with the headline cut into the plinth as a V-cut inscription filled with paint or gilt and lit by the same light. Every loop the globe is shaken, flakes or glitter swirl, glint and settle, and the room goes still. Two art-directed sets on the editorial composition: a winter café in low sun, and a night observatory in moonlight with gold glitter. One self-contained HTML page plus a paste-in embed on the Motion Heroes kit v2, checked at five widths for text size, contrast and clearance, with a baked still picture if WebGL fails and a frame-exact seamless 14 s 1080p MP4. Use for cafés, bakeries, hotels, observatories, shops, gifts, seasonal launches or any brand that wants one quiet, real object instead of a decorated layout."
 license: MIT
 ---
 
@@ -144,7 +144,7 @@ Upload `index.html` with its `assets/` folder, or paste `embed.html` into your p
 ## Files
 
 - `scripts/build.mjs`: builds the page and the embed from `hero.json`.
-- `scripts/check.mjs`: the page checks and the hero rules H6 and H9 at four widths.
+- `scripts/check.mjs`: the page checks and the hero rules H6 and H9 at five widths.
 - `scripts/record.mjs`: records the looping MP4, the poster or one still.
 - `scripts/kit/`: the Motion Heroes kit v2 (see `KIT.md`).
 - `scripts/effect/effect.mjs`: the settings, checks, letter grounds and the still.

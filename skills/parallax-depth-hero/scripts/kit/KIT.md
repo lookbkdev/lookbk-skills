@@ -83,7 +83,7 @@ Each archetype owns its bar (height, rule, typeface) and its shell typeface:
 | `editorial` | Asymmetric 12-column grid, hairline column rules (`theme.rules`: `on` by default, `off`, or `fade-with-story` to fade them out over the first quarter of a story) | Columns 1-8 at the foot, `max(7.2vh, min(15vh, 9.4vw))` | 72 px ruled band in the mono face; links as a numbered index | A ruled mono row under the lede, in a ruled column in 10-12 | Columns 4-12, bar to bottom, bleeding off the right edge |
 | `lockup` | Centred lockup, effect behind | Fitted to 85% of the width, at most 20% of the height (under 760 px the lines wrap and the longest word is fitted to the width); then made smaller until the whole headline fits the screen, and in a pinned hero the copy with it | 88 px, no rule; brand centred in the display face between two groups of links (display face) | One ruled row (rule above and below, label and arrow) at the right of a full-width colophon band; the lede on the left | The whole hero |
 | `split` | A solid panel and a full-height stage | In the panel, `max(7.2vh, min(13vh, 6.2vw))` | 72 px ruled band in the body face | A full-width solid block at the foot of the panel | The right 58% (above the panel on phones) |
-| `story` | Scroll-pinned story | Columns 1-8 at the foot | 72 px ruled band in the mono face | Underlined link in a ruled plate | The whole hero; numbered steps light up |
+| `story` | Scroll-pinned story | Columns 1-8 at the foot; on upright tablets the full width, with the copy under it | 72 px ruled band in the mono face | Underlined link in a ruled plate | The whole hero; numbered steps light up |
 
 Phones (under 760 px) get one column per composition: the bar's links go,
 the bar link stays, the effect gets its own band, all text is 16 px or more.
@@ -129,7 +129,8 @@ names, headings) and
   bar (the capitals' real top, from the font's metrics); small text with no
   opaque background between it and the effect; a bar that isn't opaque; a
   headline that doesn't fit on the screen (in a pinned hero, one whose top
-  is off the screen while the story plays).
+  is off the screen while the story plays); a plate that covers any of the
+  headline's letters, descenders included.
 - **H9**: a pill-shaped nav, an eyebrow chip above the headline, a
   headline in two colours, two pill buttons side by side. Any one fails.
 
@@ -156,6 +157,7 @@ Each width prints its numbers, e.g. `1440px: ok (text >= 15px, headline
 | `libs`, `addons` | no | Pinned libraries and three.js add-ons with SRI hashes, as in v1. |
 | `story` | no | `{ drive, pin, length, lead, hold, loop }`, as in v1 (needed by the `story` composition). |
 | `check(params, theme, problems)`, `notes(params, theme)` | no | Extra rules and notes. |
+| `plateEdge` | no | In `effect.js`: how far, in px, the effect paints past the plates (a key edge, a shadow line). A headline's last line is kept that far from the copy. |
 | `stillTime`, `posterTime`, `stillScale` | no | As in v1. |
 
 `scripts/effect/effect.js` (browser) has one `export default` and no static

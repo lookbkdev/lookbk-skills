@@ -145,7 +145,28 @@ function MotionHeroRun(effect, id) {
   // wrap and the longest word is fitted to the width. Either way settle() then
   // makes sure the lines, as they wrapped, fit the screen's height too.
   function settle(size, least) {
-    const set = (s) => root.style.setProperty('--mh-fit', s.toFixed(2) + 'px')
+    const copy = root.querySelector('.mh-copy')
+    // how far the last line's letters (g, y, p) hang below the title's tight line box
+    const tail = () => {
+      const cs = getComputedStyle(title)
+      const parts = [...title.querySelectorAll('.mh-part')].map((p) => ({ text: p.textContent, r: p.getBoundingClientRect() }))
+      const foot = Math.max(...parts.map((p) => p.r.bottom))
+      const last = parts.filter((p) => foot - p.r.bottom < p.r.height * 0.3)
+      const { desc, fa, fd } = glyphMetrics(cs, last.map((p) => p.text))
+      const r = last[0].r
+      return Math.max(0, r.top + (r.height * fa) / (fa + fd) + desc * parseFloat(cs.fontSize) - title.getBoundingClientRect().bottom)
+    }
+    let hang = 0
+    const set = (s) => {
+      root.style.setProperty('--mh-fit', s.toFixed(2) + 'px')
+      title.style.marginBottom = ''
+      hang = tail()
+      if (!copy) return
+      // the copy's solid plate (and any edge the effect draws round it) must not cut
+      // those letters: only where it would, the copy moves down, 12px clear of them
+      const gap = copy.offsetTop - title.offsetTop - title.offsetHeight
+      if (hang + (effect.plateEdge || 0) > gap) title.style.marginBottom = (hang + 12 - gap).toFixed(1) + 'px'
+    }
     // the screen's height in the shell's own unit (svh where there is one), so
     // the size doesn't change when a phone's address bar slides away
     title.style.fontSize = 'calc(var(--mh-vh) * 100)'
@@ -155,7 +176,7 @@ function MotionHeroRun(effect, id) {
     // taller than the screen loses its top for the whole story: all of it must
     // fit (within 2%, a sliver of the bar). Not pinned: the headline must fit.
     const pinned = story && story.drive === 'scroll'
-    const tall = () => (pinned ? root.offsetHeight > screen * 1.02 : title.offsetTop + title.offsetHeight > screen)
+    const tall = () => (pinned ? root.offsetHeight > screen * 1.02 : title.offsetTop + title.offsetHeight + hang > screen)
     set(size)
     if (!tall()) return
     let lo = least
