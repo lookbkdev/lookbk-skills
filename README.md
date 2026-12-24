@@ -12,6 +12,8 @@ npx skills add lookbkdev/lookbk-skills
 
 It lists the 38 skills and asks which ones and which agents to install them for. In Claude Code you can instead run `/plugin marketplace add lookbkdev/lookbk-skills` and then `/plugin install lookbk@lookbk-skills`. Cursor, Codex, manual copying and the Lookbk installer are covered in [Install: all options](#install-all-options).
 
+Only want one kind? There are smaller repositories for [launch videos](https://github.com/lookbkdev/launch-video-skill-for-claude-code), [hero sections](https://github.com/lookbkdev/hero-section-skills-for-claude-code) and [landing pages](https://github.com/lookbkdev/landing-page-skills-for-claude-code).
+
 ## All 38 skills
 
 Each skill is a folder with a `SKILL.md`, the scripts and templates it runs, and made-up examples. The skills run on your own machine: none of them calls an AI model or asks for an API key. Every preview on lookbk.dev was rendered by the skill itself.
