@@ -1,5 +1,9 @@
 # Changes
 
+## 1.3.3 (2026-12-24)
+
+- **`swiss-grid-deck`:** pressing N shows the presenter notes. Before, it blanked the page until you pressed N again. Decks you already built need a rebuild with `scripts/build.mjs`.
+
 ## 1.3.2 (2026-12-24)
 
 - **All six Motion Heroes** (`parallax-depth-hero`, `signal-glitch-hero`, `falling-leaves-hero`, `aperture-reveal-hero`, `laser-etch-hero`, `snow-globe-hero`): the headline fit counts letters that hang below the last line (g, y, p), and an embed pasted into a narrow column no longer runs past it. `check.mjs` tests for cut letters and for copy covering the headline.

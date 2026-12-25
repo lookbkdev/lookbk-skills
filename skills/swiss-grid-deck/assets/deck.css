@@ -45,7 +45,7 @@ em {
   background: var(--ink);
   color: var(--paper);
 }
-.notes {
+.slide .notes {
   display: none;
 }
 
